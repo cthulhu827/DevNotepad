@@ -5,6 +5,12 @@ namespace DevNotepad.Dialogs.TPSubstringDlg;
 
 public class m_TPSubstringDlg : m_TPBase<SubstringTransformer, p_TPSubstringDlg>
 {
+    public override void Init(IParametrizedTextTransformer newTransformer, string[] newSource, TransformerEditContext newContext)
+    {
+        base.Init(newTransformer, newSource, newContext);
+        UpdateBySelection();
+    }
+
     public string Limit
     {
         get => Transformer.Limit;
@@ -17,20 +23,7 @@ public class m_TPSubstringDlg : m_TPBase<SubstringTransformer, p_TPSubstringDlg>
         set => eventRaiser.Raise(() =>
         {
             Transformer.Type = value;
-
-            if (value != SubstringType.BySelection) return;
-
-            var sel = context?.Selection;
-            if (sel == null)
-            {
-                var firstLine = source?.FirstOrDefault();
-                if (!string.IsNullOrWhiteSpace(firstLine)) Limit = firstLine;
-            }
-            else
-            {
-                Limit = sel.Line;
-                Selection = new(sel.Start, sel.Length);
-            }
+            UpdateBySelection();
         }, p_TPSubstringDlg.TypeChanged);
     }
 
@@ -38,5 +31,28 @@ public class m_TPSubstringDlg : m_TPBase<SubstringTransformer, p_TPSubstringDlg>
     {
         get => Transformer.Selection;
         set => eventRaiser.Raise(() => Transformer.Selection = value, p_TPSubstringDlg.SelectionChanged);
+    }
+
+    private void UpdateBySelection()
+    {
+        if (context?.Selection == null) return;
+
+        if (Transformer.Type != SubstringType.BySelection)
+        {
+            Limit = context?.Selection?.Text ?? string.Empty;
+            return;
+        }
+
+        var sel = context?.Selection;
+        if (sel == null)
+        {
+            var firstLine = source?.FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(firstLine)) Limit = firstLine;
+        }
+        else
+        {
+            Limit = sel.Line;
+            Selection = new(sel.Start, sel.Length);
+        }
     }
 }

@@ -26,6 +26,9 @@ namespace DevNotepad.Core.TextTransformers
         [TextTransformer("Take After", "ed5639df-6c54-4c01-bc96-60ef84d9e94e", ShortCut = "Alt+A")]
         private static ITextTransformer BuildTakeAfter() => new SubstringTransformer(string.Empty, SubstringType.TakeAfter);
 
+        [TextTransformer("Substring by selection", "86e0de6b-34ad-4d1a-93dc-a20a0fd07a2b")]
+        private static ITextTransformer BuildSelection() => new SubstringTransformer(string.Empty, SubstringType.BySelection);
+
         [TextTransformer("File names for review", "ab9af1c7-2355-4d58-8f2b-8fdf9b0114cd")]
         private static ITextTransformer BuildFileNamesForReview() =>
             new SubstringTransformer(@"\dev\", SubstringType.TakeAfter) { DontEditNew = true };

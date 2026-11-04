@@ -128,10 +128,10 @@ namespace DevNotepad.Dialogs.TPSubstringDlg
             rbTakeBefore.AutoSize = true;
             rbTakeBefore.Location = new Point(88, 136);
             rbTakeBefore.Name = "rbTakeBefore";
-            rbTakeBefore.Size = new Size(154, 29);
+            rbTakeBefore.Size = new Size(127, 29);
             rbTakeBefore.TabIndex = 9;
             rbTakeBefore.TabStop = true;
-            rbTakeBefore.Text = "Take before (&5)";
+            rbTakeBefore.Text = "Take &before";
             rbTakeBefore.UseVisualStyleBackColor = true;
             // 
             // rbTakeAfter
@@ -139,10 +139,10 @@ namespace DevNotepad.Dialogs.TPSubstringDlg
             rbTakeAfter.AutoSize = true;
             rbTakeAfter.Location = new Point(264, 136);
             rbTakeAfter.Name = "rbTakeAfter";
-            rbTakeAfter.Size = new Size(138, 29);
+            rbTakeAfter.Size = new Size(111, 29);
             rbTakeAfter.TabIndex = 10;
             rbTakeAfter.TabStop = true;
-            rbTakeAfter.Text = "Take after (&6)";
+            rbTakeAfter.Text = "Take &after";
             rbTakeAfter.UseVisualStyleBackColor = true;
             // 
             // rbBySelection
@@ -150,10 +150,10 @@ namespace DevNotepad.Dialogs.TPSubstringDlg
             rbBySelection.AutoSize = true;
             rbBySelection.Location = new Point(88, 176);
             rbBySelection.Name = "rbBySelection";
-            rbBySelection.Size = new Size(157, 29);
+            rbBySelection.Size = new Size(130, 29);
             rbBySelection.TabIndex = 11;
             rbBySelection.TabStop = true;
-            rbBySelection.Text = "By selection (&7)";
+            rbBySelection.Text = "By &selection";
             rbBySelection.UseVisualStyleBackColor = true;
             // 
             // v_TPSubstringDlg
