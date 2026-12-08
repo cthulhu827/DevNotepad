@@ -45,9 +45,21 @@ namespace DevNotepad.Core.TextTransformers
 
                 default:
                     // Примитивное значение (string, number, boolean, null)
-                    result.Add($"{prefix} = {token}");
+                    result.Add($"{prefix}={FormatValue(token)}");
                     break;
             }
+        }
+
+        private static string FormatValue(JToken token)
+        {
+            // JValue.ToString() для bool возвращает True/False с большой буквы,
+            // а в переменных среды ожидаются значения true/false
+            if (token.Type == JTokenType.Boolean)
+            {
+                return (bool)token ? "true" : "false";
+            }
+
+            return token.ToString();
         }
     }
 }
